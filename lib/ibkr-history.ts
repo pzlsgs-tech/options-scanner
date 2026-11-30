@@ -53,6 +53,49 @@ export type IbkrHistoryEntry = {
 
 export const IBKR_HISTORY: IbkrHistoryEntry[] = [
   {
+    id: "2026-11-30",
+    capturedAt: "2026-11-30T00:21:00.000Z",
+    source: "ibkr_live",
+    nlv: 183075.78,
+    cash: 26961.26,
+    cashPct: 14.73,
+    stockMv: 157596.4,
+    unrealizedPnl: -9286.78,
+    shortPuts: [
+      {
+        underlying: "NVDA",
+        strike: 150,
+        expiry: "2026-12-24",
+        entry: 4.691531,
+        mark: 10.7599001,
+        unrealizedPnl: -606.83691,
+        spot: 151.13,
+        legPct: -129.3,
+      },
+    ],
+    coveredCalls: [
+      {
+        underlying: "COHR",
+        strike: 310,
+        expiry: "2026-12-24",
+        entry: 4.299551,
+        mark: 2.1371901,
+        unrealizedPnl: 216.23609,
+      },
+    ],
+    stocks: [
+      { symbol: "AMAT", qty: 100, avg: 410.240465, mark: 326.26000975, unrealizedPnl: -8398.045525 },
+      { symbol: "COHR", qty: 100, avg: 202.134966, mark: 236.0, unrealizedPnl: 3386.5034 },
+      { symbol: "IBKR", qty: 6.8302, avg: 76.58633715, mark: 78.23000335, unrealizedPnl: 11.22656888 },
+      { symbol: "MCD", qty: 100, avg: 280.300363, mark: 282.6199951, unrealizedPnl: 231.96321 },
+      { symbol: "NVDA", qty: 60, avg: 160.83434, mark: 151.1300049, unrealizedPnl: -582.260106 },
+      { symbol: "SMERY", qty: 100, avg: 28.887306, mark: 26.22999955, unrealizedPnl: -265.730645 },
+      { symbol: "VWRA", qty: 150, avg: 177.01818133, mark: 180.97999575, unrealizedPnl: 594.2721625 },
+    ],
+    note: "Updated live 2026-11-30: NLV ~183.1k SGD; cash ~14.73%; short NVDA 150P Dec24 near ATM loss ~-607; covered COHR 310C profit +216; COHR stock strong +3387; AMAT still deep drawdown -8.4k",
+    marketTrend: "震荡",
+  },
+  {
     id: "2026-11-28",
     capturedAt: "2026-11-28T00:08:00.000Z",
     source: "ibkr_live",
