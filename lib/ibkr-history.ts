@@ -1,1 +1,205 @@
-PLACEHOLDER
+/**
+ * IBKR 持仓快照历史 — 每次「更新持仓」追加一条；保留全部记录
+ */
+
+export type ShortPut = {
+  underlying: string;
+  strike: number;
+  expiry: string;
+  entry: number;
+  mark: number;
+  unrealizedPnl: number;
+  legPct?: number;
+  delta?: number | null;
+  iv?: number | null;
+  spot?: number | null;
+};
+
+export type CoveredCall = {
+  underlying: string;
+  strike: number;
+  expiry: string;
+  entry: number;
+  mark: number;
+  unrealizedPnl: number;
+};
+
+export type StockPos = {
+  symbol: string;
+  qty: number;
+  avg: number;
+  mark: number;
+  unrealizedPnl: number;
+};
+
+export type IbkrHistoryEntry = {
+  id: string;
+  capturedAt: string;
+  source: "ibkr_live" | "manual" | "backfill";
+  nlv: number;
+  cash: number;
+  cashPct: number;
+  stockMv: number;
+  unrealizedPnl: number;
+  shortPuts: ShortPut[];
+  coveredCalls: CoveredCall[];
+  stocks: StockPos[];
+  note?: string;
+  brentPrice?: number | null;
+  fearGreedIndex?: number | null;
+  marketTrend?: string | null;
+};
+
+export const IBKR_HISTORY: IbkrHistoryEntry[] = [
+  {
+    id: "2026-12-01-mid",
+    capturedAt: "2026-12-01T03:58:00.000Z",
+    source: "ibkr_live",
+    nlv: 187090.06,
+    cash: 26940.48,
+    cashPct: 14.4,
+    stockMv: 161366.66,
+    unrealizedPnl: -5299.28,
+    shortPuts: [
+      {
+        underlying: "NVDA",
+        strike: 150,
+        expiry: "2026-12-24",
+        entry: 4.692,
+        mark: 8.636,
+        unrealizedPnl: -394.42,
+        legPct: -0.841,
+        spot: 153.62,
+      },
+    ],
+    coveredCalls: [
+      {
+        underlying: "COHR",
+        strike: 310,
+        expiry: "2026-12-24",
+        entry: 4.300,
+        mark: 3.885,
+        unrealizedPnl: 41.5,
+      },
+    ],
+    stocks: [
+      { symbol: "AMAT", qty: 100, avg: 410.24, mark: 336.23, unrealizedPnl: -7401.05 },
+      { symbol: "COHR", qty: 100, avg: 202.13, mark: 247.90, unrealizedPnl: 4576.50 },
+      { symbol: "MCD", qty: 100, avg: 280.30, mark: 278.69, unrealizedPnl: -161.04 },
+      { symbol: "NVDA", qty: 60, avg: 160.83, mark: 153.62, unrealizedPnl: -432.86 },
+      { symbol: "VWRA", qty: 150, avg: 177.02, mark: 182.36, unrealizedPnl: 801.27 },
+      { symbol: "SMERY", qty: 100, avg: 28.89, mark: 26.56, unrealizedPnl: -232.73 },
+      { symbol: "IBKR", qty: 6.83, avg: 76.59, mark: 79.03, unrealizedPnl: 16.68 },
+    ],
+    note: "午间实盘：NLV~18.71万；现金14.4%；NVDA 150P 单腿约-84%；COHR股+4.6k；AMAT仍深亏；F&G Fear~29",
+    brentPrice: 91.6,
+    fearGreedIndex: 29,
+    marketTrend: "震荡",
+  },
+  {
+    id: "2026-12-01",
+    capturedAt: "2026-12-01T03:34:00.000Z",
+    source: "ibkr_live",
+    nlv: 187079.85,
+    cash: 26939.01,
+    cashPct: 14.4,
+    stockMv: 161357.85,
+    unrealizedPnl: -5298.99,
+    shortPuts: [
+      {
+        underlying: "NVDA",
+        strike: 150,
+        expiry: "2026-12-24",
+        entry: 4.692,
+        mark: 8.636,
+        unrealizedPnl: -394.42,
+        legPct: -0.841,
+        spot: 153.67,
+      },
+    ],
+    coveredCalls: [
+      {
+        underlying: "COHR",
+        strike: 310,
+        expiry: "2026-12-24",
+        entry: 4.3,
+        mark: 3.885,
+        unrealizedPnl: 41.5,
+      },
+    ],
+    stocks: [
+      { symbol: "AMAT", qty: 100, avg: 410.24, mark: 335.86, unrealizedPnl: -7438.05 },
+      { symbol: "COHR", qty: 100, avg: 202.13, mark: 247.85, unrealizedPnl: 4571.5 },
+      { symbol: "MCD", qty: 100, avg: 280.3, mark: 278.69, unrealizedPnl: -161.04 },
+      { symbol: "NVDA", qty: 60, avg: 160.83, mark: 153.67, unrealizedPnl: -429.86 },
+      { symbol: "VWRA", qty: 150, avg: 177.02, mark: 182.36, unrealizedPnl: 801.27 },
+      { symbol: "SMERY", qty: 100, avg: 28.89, mark: 26.56, unrealizedPnl: -232.73 },
+      { symbol: "IBKR", qty: 6.83, avg: 76.59, mark: 79.03, unrealizedPnl: 16.68 },
+    ],
+    note: "中午实盘：NLV~18.71万；现金14.4%；NVDA 150P 单腿约-84%；COHR股+4.6k；AMAT仍深亏；F&G Fear~29",
+    brentPrice: 96.3,
+    fearGreedIndex: 29,
+    marketTrend: "震荡",
+  },
+  {
+    id: "2026-11-30",
+    capturedAt: "2026-11-30T00:21:00.000Z",
+    source: "ibkr_live",
+    nlv: 183075.78,
+    cash: 26961.26,
+    cashPct: 14.73,
+    stockMv: 157596.4,
+    unrealizedPnl: -9286.78,
+    shortPuts: [
+      {
+        underlying: "NVDA",
+        strike: 150,
+        expiry: "2026-12-24",
+        entry: 4.691531,
+        mark: 10.76,
+        unrealizedPnl: -606.84,
+        legPct: -1.293,
+        spot: 151.13,
+      },
+    ],
+    coveredCalls: [
+      {
+        underlying: "COHR",
+        strike: 310,
+        expiry: "2026-12-24",
+        entry: 4.299551,
+        mark: 2.137,
+        unrealizedPnl: 216.24,
+      },
+    ],
+    stocks: [
+      { symbol: "AMAT", qty: 100, avg: 410.24, mark: 326.26, unrealizedPnl: -8398.05 },
+      { symbol: "COHR", qty: 100, avg: 202.13, mark: 236.0, unrealizedPnl: 3386.5 },
+      { symbol: "MCD", qty: 100, avg: 280.3, mark: 282.62, unrealizedPnl: 231.96 },
+      { symbol: "NVDA", qty: 60, avg: 160.83, mark: 151.13, unrealizedPnl: -582.26 },
+      { symbol: "VWRA", qty: 150, avg: 177.02, mark: 180.98, unrealizedPnl: 594.27 },
+      { symbol: "SMERY", qty: 100, avg: 28.89, mark: 26.23, unrealizedPnl: -265.73 },
+      { symbol: "IBKR", qty: 6.83, avg: 76.59, mark: 78.23, unrealizedPnl: 11.23 },
+    ],
+    note: "NLV~18.31万；NVDA Put 近ATM 浮亏扩大；COHR股强",
+    marketTrend: "震荡",
+  },
+];
+
+export function getHistorySummary() {
+  return IBKR_HISTORY.map((h) => ({
+    id: h.id,
+    capturedAt: h.capturedAt,
+    nlv: h.nlv,
+    cashPct: h.cashPct,
+    unrealizedPnl: h.unrealizedPnl,
+    putMarks: Object.fromEntries(h.shortPuts.map((p) => [p.underlying, p.mark])),
+    putLegPct: Object.fromEntries(h.shortPuts.map((p) => [p.underlying, p.legPct ?? null])),
+    putDelta: Object.fromEntries(h.shortPuts.map((p) => [p.underlying, p.delta ?? null])),
+    putIv: Object.fromEntries(h.shortPuts.map((p) => [p.underlying, p.iv ?? null])),
+    brentPrice: h.brentPrice ?? null,
+    fearGreedIndex: h.fearGreedIndex ?? null,
+    note: h.note,
+    marketTrend: h.marketTrend ?? null,
+  }));
+}
