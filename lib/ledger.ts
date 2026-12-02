@@ -93,10 +93,22 @@ function trendFromNote(note?: string, fgi?: number | null): MarketTrendLabel {
   return "震荡";
 }
 
+function normalizeMarketTrend(
+  raw: string | null | undefined,
+  note?: string,
+  fgi?: number | null
+): MarketTrendLabel {
+  if (raw === "上涨" || raw === "下跌" || raw === "震荡" || raw === "") return raw;
+  if (raw && /震荡|oscillat|sideways/i.test(raw)) return "震荡";
+  if (raw && /上涨|偏强|反弹|bull/i.test(raw)) return "上涨";
+  if (raw && /下跌|偏弱|回撤|bear/i.test(raw)) return "下跌";
+  return trendFromNote(note, fgi);
+}
+
 /** 将每日快照展开：1 行账户快照 + 各持仓行（每日持仓） */
 export function expandSnapshot(h: IbkrHistoryEntry): LedgerRow[] {
   const rows: LedgerRow[] = [];
-  const trend = h.marketTrend || trendFromNote(h.note, h.fearGreedIndex);
+  const trend = normalizeMarketTrend(h.marketTrend, h.note, h.fearGreedIndex);
   const day = h.id;
 
   rows.push({
@@ -127,7 +139,10 @@ export function expandSnapshot(h: IbkrHistoryEntry): LedgerRow[] {
     delta: null,
     marketTrend: trend,
     reason: h.note || "",
-    riskReview: h.brentPrice != null ? `布伦特 $${h.brentPrice}${h.fearGreedIndex != null ? `；F&G ${h.fearGreedIndex}` : ""}` : "",
+    riskReview:
+      h.brentPrice != null
+        ? `布伦特 $${h.brentPrice}${h.fearGreedIndex != null ? `；F&G ${h.fearGreedIndex}` : ""}`
+        : "",
     orderId: "",
     currency: "USD",
   });
