@@ -1,7 +1,7 @@
 /**
  * IBKR portfolio snapshot — single source of truth for all tabs/APIs.
  * Rule: every「更新持仓」MUST overwrite this from live IBKR positions+balances first.
- * captured: 2026-12-09 ~08:08 SGT
+ * captured: 2026-12-09 ~08:20 SGT
  */
 
 import { ACCOUNT_RULES } from "./rules";
@@ -81,9 +81,9 @@ function daysToExpiry(expiry: string): number {
   return Math.max(0, Math.round((t - Date.now()) / 86400000));
 }
 
-/** Snapshot 2026-12-09 morning: IBKR live */
+/** Snapshot 2026-12-09: IBKR live */
 export const IBKR_SNAPSHOT: IbkrSnapshot = {
-  updatedAt: "2026-12-09T00:08:00.000Z",
+  updatedAt: "2026-12-09T00:20:00.000Z",
   source: "ibkr_live",
   positions: [
     {
@@ -91,22 +91,22 @@ export const IBKR_SNAPSHOT: IbkrSnapshot = {
       description: "AMAT",
       assetClass: "STK",
       position: 100,
-      marketPrice: 315.0,
-      marketValue: 31500.0,
+      marketPrice: 314.5,
+      marketValue: 31450.0,
       averagePrice: 410.240465,
-      unrealizedPnl: -9524.0465,
-      dailyPnl: 294.0,
+      unrealizedPnl: -9574.0465,
+      dailyPnl: 244.0,
     },
     {
       symbol: "COHR",
       description: "COHR",
       assetClass: "STK",
       position: 100,
-      marketPrice: 227.3171997,
-      marketValue: 22731.71997,
+      marketPrice: 228.5,
+      marketValue: 22850.0,
       averagePrice: 202.134966,
-      unrealizedPnl: 2518.22337,
-      dailyPnl: -1163.28003,
+      unrealizedPnl: 2636.5034,
+      dailyPnl: -1045.0,
     },
     {
       symbol: "COHR",
@@ -124,7 +124,7 @@ export const IBKR_SNAPSHOT: IbkrSnapshot = {
       underlying: "COHR",
       delta: null,
       iv: null,
-      spot: 227.32,
+      spot: 228.5,
     },
     {
       symbol: "IBKR",
@@ -142,11 +142,11 @@ export const IBKR_SNAPSHOT: IbkrSnapshot = {
       description: "NVDA",
       assetClass: "STK",
       position: 60,
-      marketPrice: 129.8600006,
-      marketValue: 7791.600036,
+      marketPrice: 130.19000245,
+      marketValue: 7811.400147,
       averagePrice: 160.83434,
-      unrealizedPnl: -1858.460364,
-      dailyPnl: -60.599964,
+      unrealizedPnl: -1838.660253,
+      dailyPnl: -40.799853,
     },
     {
       symbol: "NVDA",
@@ -164,7 +164,7 @@ export const IBKR_SNAPSHOT: IbkrSnapshot = {
       underlying: "NVDA",
       delta: null,
       iv: null,
-      spot: 129.86,
+      spot: 130.19,
     },
     {
       symbol: "SMERY",
@@ -190,16 +190,16 @@ export const IBKR_SNAPSHOT: IbkrSnapshot = {
     },
   ],
   balances: {
-    netLiquidation: 181158.87,
-    cashBalance: 64407.95,
-    stockMarketValue: 119587.38,
-    unrealizedPnl: -12720.02,
-    cashPct: 35.55,
+    netLiquidation: 181161.17,
+    cashBalance: 64414.78,
+    stockMarketValue: 119575.75,
+    unrealizedPnl: -12738.28,
+    cashPct: 35.56,
     currency: "BASE",
   },
   sectors: [
-    { name: "Cash", nav: 64408, weight: 0.356, side: "long" },
-    { name: "Technology", nav: 62024, weight: 0.342, side: "long" },
+    { name: "Cash", nav: 64415, weight: 0.356, side: "long" },
+    { name: "Technology", nav: 62111, weight: 0.343, side: "long" },
     { name: "Broad", nav: 27075, weight: 0.149, side: "long" },
     { name: "Energy", nav: 2779, weight: 0.015, side: "long" },
     { name: "Financials", nav: 532, weight: 0.003, side: "long" },
