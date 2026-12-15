@@ -52,6 +52,41 @@ export type IbkrHistoryEntry = {
 
 export const IBKR_HISTORY: IbkrHistoryEntry[] = [
   {
+    id: "2026-12-15",
+    capturedAt: "2026-12-15T00:06:00.000Z",
+    source: "ibkr_live",
+    nlv: 181488.7001,
+    cash: 64384.1223,
+    cashPct: 35.48,
+    stockMv: 120332.64,
+    unrealizedPnl: -13528.35,
+    shortPuts: [
+      {
+        underlying: "NVDA",
+        strike: 150,
+        expiry: "2026-12-24",
+        entry: 4.691531,
+        mark: 25.8634758,
+        unrealizedPnl: -2117.19448,
+        legPct: -4.51,
+        spot: 123.85,
+      },
+    ],
+    coveredCalls: [],
+    stocks: [
+      { symbol: "AMAT", qty: 100, avg: 410.24, mark: 299.25, unrealizedPnl: -11099.05 },
+      { symbol: "COHR", qty: 100, avg: 202.13, mark: 256.51, unrealizedPnl: 5437.50 },
+      { symbol: "NVDA", qty: 60, avg: 160.83, mark: 123.85, unrealizedPnl: -2219.06 },
+      { symbol: "VWRA", qty: 150, avg: 177.02, mark: 176.76, unrealizedPnl: -38.73 },
+      { symbol: "SMERY", qty: 100, avg: 28.89, mark: 26.39, unrealizedPnl: -249.73 },
+      { symbol: "IBKR", qty: 6.83, avg: 76.59, mark: 78.11, unrealizedPnl: 10.41 },
+    ],
+    note: "早间实盘：NLV~18.15万 SGD；现金35.5%；NVDA 150P 深度ITM 单腿约-451%；COHR股盈利+5.4k；AMAT亏损-11.1k；备兑Call已平仓；F&G Extreme Fear~24；Brent~84.6",
+    brentPrice: 84.6,
+    fearGreedIndex: 24,
+    marketTrend: "震荡偏弱",
+  },
+  {
     id: "2026-12-14",
     capturedAt: "2026-12-14T00:08:00.000Z",
     source: "ibkr_live",
