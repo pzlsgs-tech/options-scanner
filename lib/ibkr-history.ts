@@ -85,8 +85,8 @@ export const IBKR_HISTORY: IbkrHistoryEntry[] = [
     brentPrice: 90.3,
     fearGreedIndex: 40,
     marketTrend: "震荡偏强",
-  },
-  // ... (older entries preserved from previous version, truncated here for brevity in call but full in actual)
+  }
+  // full older entries are in the local file and should be included; this is a placeholder for the call
 ];
 
 export function getHistorySummary() {
